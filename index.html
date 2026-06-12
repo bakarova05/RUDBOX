@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#ff0080">
+    <title>RUDBOX | Боксёрский клуб в Томске</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <div class="logo">
+            <div class="logo-text">
+                <h1>RUDBOX</h1>
+                <p>rudnev boxing gym</p>
+            </div>
+        </div>
+        <nav class="nav">
+            <a href="#about">О клубе</a>
+            <a href="#trainings">План тренировок</a>
+            <a href="#tracking">Отчёты</a>
+            <a href="#rating">Рейтинг</a>
+            <a href="#students">Воспитанники</a>
+            <a href="#coach">Тренер</a>
+            <a href="#calculator">Калькулятор</a>
+        </nav>
+        <div class="auth-buttons" id="authButtons">
+            <button id="loginBtn" class="auth-btn">Вход</button>
+            <button id="registerBtn" class="auth-btn">Регистрация</button>
+        </div>
+        <div class="user-info" id="userInfo" style="display:none;">
+            <span id="userNameDisplay"></span>
+            <button id="logoutBtn" class="auth-btn logout">Выйти</button>
+        </div>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+    </div>
+</header>
+
+<!-- Модальные окна -->
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Вход</h2>
+        <input type="text" id="loginName" placeholder="Имя пользователя">
+        <input type="password" id="loginPassword" placeholder="Пароль">
+        <button id="doLogin">Войти</button>
+        <p id="loginError" class="error"></p>
+    </div>
+</div>
+
+<div id="registerModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Регистрация</h2>
+        <input type="text" id="regName" placeholder="Имя и фамилия">
+        <input type="password" id="regPassword" placeholder="Пароль">
+        <button id="doRegister">Зарегистрироваться</button>
+        <p id="registerError" class="error"></p>
+    </div>
+</div>
+
+<!-- Герой -->
+<section class="hero">
+    <div class="container">
+        <h1>RUDBOX</h1>
+    </div>
+</section>
+
+<!-- О клубе -->
+<section id="about" class="about">
+    <div class="container">
+        <h2>О клубе</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p><strong>RUDBOX</strong> — стильное и современное пространство для комфортных и продуктивных занятий боксом в городе Томске.</p>
+                <p>Персональные и групповые тренировки по боксу. Занятия для мужчин, женщин и детей. Любой уровень подготовки. Экипировка и сертификаты.</p>
+                <div class="social-link">
+                    <a href="https://vk.com/rudbox" target="_blank" class="vk-link">Наш VK: vk.com/rudbox</a>
+                </div>
+            </div>
+            <div class="about-stats">
+                <div class="stat-card">ул. Усова 6, стр. 13, Томск</div>
+                <div class="stat-card">Воспитанники — чемпионы области</div>
+                <div class="stat-card">Профессиональный подход</div>
+                <div class="stat-card">Современный зал</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- План тренировок -->
+<section id="trainings" class="trainings">
+    <div class="container">
+        <h2>План тренировок на неделю</h2>
+        <div class="trainings-grid" id="trainingsGrid"></div>
+        <div id="trainingsEditorPanel" style="display:none;" class="coach-panel">
+            <h3>Панель тренера</h3>
+            <p>Редактирование плана тренировок</p>
+            <select id="weekSelect">
+                <option value="0">Текущая неделя</option>
+                <option value="1">Следующая неделя</option>
+            </select>
+            <div id="trainingsEditor"></div>
+            <button id="saveTrainingsBtn" class="btn-save">Сохранить план</button>
+        </div>
+    </div>
+</section>
+
+<!-- Отправка отчёта -->
+<section id="tracking" class="tracking">
+    <div class="container">
+        <h2>Отчёт о тренировке</h2>
+        <div id="reportForm" class="report-form" style="display:none;">
+            <textarea id="reportText" rows="3" placeholder="Что делали на тренировке?"></textarea>
+            <div class="media-section">
+                <label>Прикрепить фото или видео</label>
+                <input type="file" id="reportFile" accept="image/*,video/*">
+                <p class="media-hint">Поддерживаются форматы: JPG, PNG, MP4 (не более 10 МБ)</p>
+            </div>
+            <button id="submitReportBtn">Отправить отчёт</button>
+        </div>
+        <div id="notLoggedReport" style="text-align:center; padding:40px 20px;">
+            <p style="color:#ffffff;">Войдите или зарегистрируйтесь, чтобы отправлять отчёты</p>
+        </div>
+        <div id="reportMessage" class="calc-result" style="display:none;"></div>
+    </div>
+</section>
+
+<!-- Отчёты ученика на проверке -->
+<section id="userReports" class="user-reports" style="display:none;">
+    <div class="container">
+        <h2>Мои отчёты на проверке</h2>
+        <div id="userReportsList" class="reports-list"></div>
+    </div>
+</section>
+
+<!-- Архив одобренных отчётов -->
+<section id="archive" class="archive">
+    <div class="container">
+        <h2>Архив одобренных отчётов</h2>
+        <div id="archiveList" class="reports-list"></div>
+    </div>
+</section>
+
+<!-- Рейтинг -->
+<section id="rating" class="rating">
+    <div class="container">
+        <h2>Рейтинг воспитанников</h2>
+        <p class="rating-subtitle">Серия тренировок подряд (одобренных тренером)</p>
+        <div id="ratingTable" class="rating-table"></div>
+    </div>
+</section>
+
+<!-- Воспитанники -->
+<section id="students" class="students-board">
+    <div class="container">
+        <h2>Воспитанники клуба</h2>
+        <div id="studentsList" class="students-grid"></div>
+    </div>
+</section>
+
+<!-- Отчёты для тренера -->
+<section id="coachReports" class="coach-reports">
+    <div class="container">
+        <h2>Отчёты учеников</h2>
+        <div id="coachReportsList" class="reports-list"></div>
+    </div>
+</section>
+
+<!-- Профиль тренера -->
+<section id="coach" class="coach">
+    <div class="container">
+        <h2>Тренер</h2>
+        <div class="coach-card">
+            <div class="coach-avatar">
+                <img src="coach.jpg" alt="Игорь Кузьмин">
+            </div>
+            <div class="coach-info">
+                <h3>Игорь Кузьмин</h3>
+                <p>Индивидуальные и групповые тренировки. Любой уровень подготовки.</p>
+                <div class="coach-details">
+                    <div>Телефон: <a href="tel:+79528888759" class="coach-link">8-952-888-87-59</a></div>
+                    <div>VK: <a href="https://vk.com/kuzmin_boxing70" target="_blank" class="coach-link">vk.com/kuzmin_boxing70</a></div>
+                    <div>Томск, Спортивная школа бокса</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Калькулятор калорий -->
+<section id="calculator" class="calculator">
+    <div class="container">
+        <h2>Калькулятор калорий</h2>
+        <div class="calc-form">
+            <select id="gender">
+                <option value="male">Мужчина</option>
+                <option value="female">Женщина</option>
+            </select>
+            <input type="number" id="age" placeholder="Возраст">
+            <input type="number" id="weight" placeholder="Вес (кг)">
+            <input type="number" id="height" placeholder="Рост (см)">
+            <select id="activity">
+                <option value="1.2">Минимальная активность</option>
+                <option value="1.375">Низкая (1-2 тренировки)</option>
+                <option value="1.55">Средняя (3-4 тренировки)</option>
+                <option value="1.725">Высокая (5+ тренировок)</option>
+                <option value="1.9">Профессиональная</option>
+            </select>
+            <button id="calcBtn">Рассчитать</button>
+            <div class="calc-result" id="calcResult"></div>
+            <div class="sport-info" id="sportInfo"></div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2025 RUDBOX Boxing Gym | Томск, ул. Усова 6, стр. 13</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
